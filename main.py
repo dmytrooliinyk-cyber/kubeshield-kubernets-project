@@ -2,7 +2,7 @@ from fastapi import FastAPI
 import socket
 import os
 
-app = FastAPI(title="KubeShield API", version="0.1.0")
+app = FastAPI(title="KubeShield API", version="0.2.0")
 
 
 @app.get("/")
@@ -23,5 +23,14 @@ def info():
     return {
         "hostname": socket.gethostname(),
         "process_id": os.getpid(),
-        "version": "0.1.0"
+        "version": "0.2.0"
+    }
+
+
+@app.get("/version")
+def version():
+    return {
+        "project": "KubeShield",
+        "version": "0.2.0",
+        "environment": "kubernetes"
     }
