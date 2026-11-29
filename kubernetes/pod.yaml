@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: kubeshield-api
+  namespace: kubeshield
+  labels:
+    app: kubeshield
+    component: backend
+
+
+
+spec:
+  containers:
+    - name: api
+      image: kubeshield:v1
+      imagePullPolicy: Never
+      ports:
+        - containerPort: 8000
