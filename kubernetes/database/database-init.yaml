@@ -1,0 +1,35 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: database-init
+  namespace: kubeshield
+
+spec:
+  backoffLimit: 4
+
+  template:
+    metadata:
+      labels:
+        app: kubeshield
+        component: database-init
+
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: database-init
+          image: kubeshield:v3
+          imagePullPolicy: Never
+
+          command:
+            - python
+            - database.py
+
+          env:
+            - name: DB_HOST
+              value: postgres
+
+          envFrom:
+            - secretRef:
+                name: postgres-secret
