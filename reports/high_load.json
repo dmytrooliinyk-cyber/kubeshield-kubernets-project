@@ -1,0 +1,33 @@
+{
+    "timestamp": "2026-12-03T11:36:16.721029+00:00",
+    "target": "http://kubeshield-service/info",
+    "workers": 30,
+    "duration_seconds": 120.03,
+    "total_requests": 87553,
+    "successful_requests": 87546,
+    "failed_requests": 7,
+    "success_rate": 99.99,
+    "requests_per_second": 729.44,
+    "latency_ms": {
+        "minimum": 1.44,
+        "average": 41.08,
+        "maximum": 387.53,
+        "p50": 27.4,
+        "p95": 82.2,
+        "p99": 98.46
+    },
+    "status_codes": {
+        "200": 87546,
+        "0": 7
+    },
+    "pod_distribution": {
+        "kubeshield-api-5b84b56fdc-vm7vf": 1243,
+        "kubeshield-api-5b84b56fdc-x6lbq": 7457,
+        "kubeshield-api-5b84b56fdc-h27cz": 19677,
+        "kubeshield-api-5b84b56fdc-jhrgw": 19275,
+        "kubeshield-api-5b84b56fdc-q7h8s": 19441,
+        "kubeshield-api-5b84b56fdc-nr524": 6949,
+        "kubeshield-api-5b84b56fdc-r6llp": 6752,
+        "kubeshield-api-5b84b56fdc-ltjv4": 6752
+    }
+}

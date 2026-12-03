@@ -9,7 +9,6 @@ metadata:
     app: kubeshield
 
 spec:
-  replicas: 3
 
   strategy:
     type: RollingUpdate
