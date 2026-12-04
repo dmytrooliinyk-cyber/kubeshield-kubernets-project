@@ -1,0 +1,197 @@
+{
+    "timestamp": "2026-12-04T23:37:45.792935+00:00",
+    "target": "kubernetes",
+    "scanned_files": 7,
+    "scanned_resources": 3,
+    "security_score": 21.33,
+    "total_findings": 20,
+    "summary": {
+        "critical": 0,
+        "high": 12,
+        "medium": 8,
+        "low": 0
+    },
+    "findings": [
+        {
+            "rule": "KS014",
+            "severity": "medium",
+            "resource": "Job/database-init",
+            "container": null,
+            "message": "Service account token mount is not explicitly disabled",
+            "recommendation": "Disable token automount when Kubernetes API access is unnecessary",
+            "file": "kubernetes\\database\\database-init.yaml"
+        },
+        {
+            "rule": "KS001",
+            "severity": "high",
+            "resource": "Job/database-init",
+            "container": "database-init",
+            "message": "Non-root execution is not enforced",
+            "recommendation": "Set runAsNonRoot: true and use a non-root UID",
+            "file": "kubernetes\\database\\database-init.yaml"
+        },
+        {
+            "rule": "KS003",
+            "severity": "high",
+            "resource": "Job/database-init",
+            "container": "database-init",
+            "message": "Privilege escalation is allowed",
+            "recommendation": "Set allowPrivilegeEscalation: false",
+            "file": "kubernetes\\database\\database-init.yaml"
+        },
+        {
+            "rule": "KS004",
+            "severity": "medium",
+            "resource": "Job/database-init",
+            "container": "database-init",
+            "message": "Root filesystem is writable",
+            "recommendation": "Set readOnlyRootFilesystem: true",
+            "file": "kubernetes\\database\\database-init.yaml"
+        },
+        {
+            "rule": "KS005",
+            "severity": "high",
+            "resource": "Job/database-init",
+            "container": "database-init",
+            "message": "Default Linux capabilities are retained",
+            "recommendation": "Drop ALL unnecessary capabilities",
+            "file": "kubernetes\\database\\database-init.yaml"
+        },
+        {
+            "rule": "KS007",
+            "severity": "high",
+            "resource": "Job/database-init",
+            "container": "database-init",
+            "message": "Secure seccomp profile is not configured",
+            "recommendation": "Set seccompProfile.type: RuntimeDefault",
+            "file": "kubernetes\\database\\database-init.yaml"
+        },
+        {
+            "rule": "KS008",
+            "severity": "medium",
+            "resource": "Job/database-init",
+            "container": "database-init",
+            "message": "CPU or memory requests are missing",
+            "recommendation": "Configure CPU and memory requests",
+            "file": "kubernetes\\database\\database-init.yaml"
+        },
+        {
+            "rule": "KS009",
+            "severity": "medium",
+            "resource": "Job/database-init",
+            "container": "database-init",
+            "message": "CPU or memory limits are missing",
+            "recommendation": "Configure CPU and memory limits",
+            "file": "kubernetes\\database\\database-init.yaml"
+        },
+        {
+            "rule": "KS014",
+            "severity": "medium",
+            "resource": "StatefulSet/postgres",
+            "container": null,
+            "message": "Service account token mount is not explicitly disabled",
+            "recommendation": "Disable token automount when Kubernetes API access is unnecessary",
+            "file": "kubernetes\\database\\postgres-statefulset.yaml"
+        },
+        {
+            "rule": "KS001",
+            "severity": "high",
+            "resource": "StatefulSet/postgres",
+            "container": "postgres",
+            "message": "Non-root execution is not enforced",
+            "recommendation": "Set runAsNonRoot: true and use a non-root UID",
+            "file": "kubernetes\\database\\postgres-statefulset.yaml"
+        },
+        {
+            "rule": "KS003",
+            "severity": "high",
+            "resource": "StatefulSet/postgres",
+            "container": "postgres",
+            "message": "Privilege escalation is allowed",
+            "recommendation": "Set allowPrivilegeEscalation: false",
+            "file": "kubernetes\\database\\postgres-statefulset.yaml"
+        },
+        {
+            "rule": "KS004",
+            "severity": "medium",
+            "resource": "StatefulSet/postgres",
+            "container": "postgres",
+            "message": "Root filesystem is writable",
+            "recommendation": "Set readOnlyRootFilesystem: true",
+            "file": "kubernetes\\database\\postgres-statefulset.yaml"
+        },
+        {
+            "rule": "KS005",
+            "severity": "high",
+            "resource": "StatefulSet/postgres",
+            "container": "postgres",
+            "message": "Default Linux capabilities are retained",
+            "recommendation": "Drop ALL unnecessary capabilities",
+            "file": "kubernetes\\database\\postgres-statefulset.yaml"
+        },
+        {
+            "rule": "KS007",
+            "severity": "high",
+            "resource": "StatefulSet/postgres",
+            "container": "postgres",
+            "message": "Secure seccomp profile is not configured",
+            "recommendation": "Set seccompProfile.type: RuntimeDefault",
+            "file": "kubernetes\\database\\postgres-statefulset.yaml"
+        },
+        {
+            "rule": "KS014",
+            "severity": "medium",
+            "resource": "Deployment/kubeshield-api",
+            "container": null,
+            "message": "Service account token mount is not explicitly disabled",
+            "recommendation": "Disable token automount when Kubernetes API access is unnecessary",
+            "file": "kubernetes\\deployment.yaml"
+        },
+        {
+            "rule": "KS001",
+            "severity": "high",
+            "resource": "Deployment/kubeshield-api",
+            "container": "api",
+            "message": "Non-root execution is not enforced",
+            "recommendation": "Set runAsNonRoot: true and use a non-root UID",
+            "file": "kubernetes\\deployment.yaml"
+        },
+        {
+            "rule": "KS003",
+            "severity": "high",
+            "resource": "Deployment/kubeshield-api",
+            "container": "api",
+            "message": "Privilege escalation is allowed",
+            "recommendation": "Set allowPrivilegeEscalation: false",
+            "file": "kubernetes\\deployment.yaml"
+        },
+        {
+            "rule": "KS004",
+            "severity": "medium",
+            "resource": "Deployment/kubeshield-api",
+            "container": "api",
+            "message": "Root filesystem is writable",
+            "recommendation": "Set readOnlyRootFilesystem: true",
+            "file": "kubernetes\\deployment.yaml"
+        },
+        {
+            "rule": "KS005",
+            "severity": "high",
+            "resource": "Deployment/kubeshield-api",
+            "container": "api",
+            "message": "Default Linux capabilities are retained",
+            "recommendation": "Drop ALL unnecessary capabilities",
+            "file": "kubernetes\\deployment.yaml"
+        },
+        {
+            "rule": "KS007",
+            "severity": "high",
+            "resource": "Deployment/kubeshield-api",
+            "container": "api",
+            "message": "Secure seccomp profile is not configured",
+            "recommendation": "Set seccompProfile.type: RuntimeDefault",
+            "file": "kubernetes\\deployment.yaml"
+        }
+    ],
+    "scan_errors": []
+}

@@ -1,0 +1,71 @@
+{
+    "timestamp": "2026-12-04T23:37:39.571645+00:00",
+    "target": "kubernetes/deployment.yaml",
+    "scanned_files": 1,
+    "scanned_resources": 1,
+    "security_score": 26.0,
+    "total_findings": 6,
+    "summary": {
+        "critical": 0,
+        "high": 4,
+        "medium": 2,
+        "low": 0
+    },
+    "findings": [
+        {
+            "rule": "KS014",
+            "severity": "medium",
+            "resource": "Deployment/kubeshield-api",
+            "container": null,
+            "message": "Service account token mount is not explicitly disabled",
+            "recommendation": "Disable token automount when Kubernetes API access is unnecessary",
+            "file": "kubernetes\\deployment.yaml"
+        },
+        {
+            "rule": "KS001",
+            "severity": "high",
+            "resource": "Deployment/kubeshield-api",
+            "container": "api",
+            "message": "Non-root execution is not enforced",
+            "recommendation": "Set runAsNonRoot: true and use a non-root UID",
+            "file": "kubernetes\\deployment.yaml"
+        },
+        {
+            "rule": "KS003",
+            "severity": "high",
+            "resource": "Deployment/kubeshield-api",
+            "container": "api",
+            "message": "Privilege escalation is allowed",
+            "recommendation": "Set allowPrivilegeEscalation: false",
+            "file": "kubernetes\\deployment.yaml"
+        },
+        {
+            "rule": "KS004",
+            "severity": "medium",
+            "resource": "Deployment/kubeshield-api",
+            "container": "api",
+            "message": "Root filesystem is writable",
+            "recommendation": "Set readOnlyRootFilesystem: true",
+            "file": "kubernetes\\deployment.yaml"
+        },
+        {
+            "rule": "KS005",
+            "severity": "high",
+            "resource": "Deployment/kubeshield-api",
+            "container": "api",
+            "message": "Default Linux capabilities are retained",
+            "recommendation": "Drop ALL unnecessary capabilities",
+            "file": "kubernetes\\deployment.yaml"
+        },
+        {
+            "rule": "KS007",
+            "severity": "high",
+            "resource": "Deployment/kubeshield-api",
+            "container": "api",
+            "message": "Secure seccomp profile is not configured",
+            "recommendation": "Set seccompProfile.type: RuntimeDefault",
+            "file": "kubernetes\\deployment.yaml"
+        }
+    ],
+    "scan_errors": []
+}

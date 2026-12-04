@@ -1,0 +1,134 @@
+{
+    "timestamp": "2026-12-04T23:42:44.652910+00:00",
+    "target": "examples/insecure-pod.yaml",
+    "scanned_files": 1,
+    "scanned_resources": 1,
+    "security_score": 0,
+    "total_findings": 13,
+    "summary": {
+        "critical": 1,
+        "high": 7,
+        "medium": 5,
+        "low": 0
+    },
+    "findings": [
+        {
+            "rule": "KS011",
+            "severity": "high",
+            "resource": "Pod/insecure-demo",
+            "container": null,
+            "message": "Pod shares the host network namespace",
+            "recommendation": "Disable hostNetwork unless strictly required",
+            "file": "examples\\insecure-pod.yaml"
+        },
+        {
+            "rule": "KS012",
+            "severity": "high",
+            "resource": "Pod/insecure-demo",
+            "container": null,
+            "message": "Pod shares the host PID namespace",
+            "recommendation": "Set hostPID: false",
+            "file": "examples\\insecure-pod.yaml"
+        },
+        {
+            "rule": "KS014",
+            "severity": "medium",
+            "resource": "Pod/insecure-demo",
+            "container": null,
+            "message": "Service account token mount is not explicitly disabled",
+            "recommendation": "Disable token automount when Kubernetes API access is unnecessary",
+            "file": "examples\\insecure-pod.yaml"
+        },
+        {
+            "rule": "KS001",
+            "severity": "high",
+            "resource": "Pod/insecure-demo",
+            "container": "insecure-container",
+            "message": "Non-root execution is not enforced",
+            "recommendation": "Set runAsNonRoot: true and use a non-root UID",
+            "file": "examples\\insecure-pod.yaml"
+        },
+        {
+            "rule": "KS002",
+            "severity": "critical",
+            "resource": "Pod/insecure-demo",
+            "container": "insecure-container",
+            "message": "Container runs in privileged mode",
+            "recommendation": "Set privileged: false",
+            "file": "examples\\insecure-pod.yaml"
+        },
+        {
+            "rule": "KS003",
+            "severity": "high",
+            "resource": "Pod/insecure-demo",
+            "container": "insecure-container",
+            "message": "Privilege escalation is allowed",
+            "recommendation": "Set allowPrivilegeEscalation: false",
+            "file": "examples\\insecure-pod.yaml"
+        },
+        {
+            "rule": "KS004",
+            "severity": "medium",
+            "resource": "Pod/insecure-demo",
+            "container": "insecure-container",
+            "message": "Root filesystem is writable",
+            "recommendation": "Set readOnlyRootFilesystem: true",
+            "file": "examples\\insecure-pod.yaml"
+        },
+        {
+            "rule": "KS005",
+            "severity": "high",
+            "resource": "Pod/insecure-demo",
+            "container": "insecure-container",
+            "message": "Default Linux capabilities are retained",
+            "recommendation": "Drop ALL unnecessary capabilities",
+            "file": "examples\\insecure-pod.yaml"
+        },
+        {
+            "rule": "KS006",
+            "severity": "high",
+            "resource": "Pod/insecure-demo",
+            "container": "insecure-container",
+            "message": "Additional capabilities requested: ['SYS_ADMIN']",
+            "recommendation": "Remove unnecessary added capabilities",
+            "file": "examples\\insecure-pod.yaml"
+        },
+        {
+            "rule": "KS007",
+            "severity": "high",
+            "resource": "Pod/insecure-demo",
+            "container": "insecure-container",
+            "message": "Secure seccomp profile is not configured",
+            "recommendation": "Set seccompProfile.type: RuntimeDefault",
+            "file": "examples\\insecure-pod.yaml"
+        },
+        {
+            "rule": "KS008",
+            "severity": "medium",
+            "resource": "Pod/insecure-demo",
+            "container": "insecure-container",
+            "message": "CPU or memory requests are missing",
+            "recommendation": "Configure CPU and memory requests",
+            "file": "examples\\insecure-pod.yaml"
+        },
+        {
+            "rule": "KS009",
+            "severity": "medium",
+            "resource": "Pod/insecure-demo",
+            "container": "insecure-container",
+            "message": "CPU or memory limits are missing",
+            "recommendation": "Configure CPU and memory limits",
+            "file": "examples\\insecure-pod.yaml"
+        },
+        {
+            "rule": "KS010",
+            "severity": "medium",
+            "resource": "Pod/insecure-demo",
+            "container": "insecure-container",
+            "message": "Image uses an implicit or explicit latest tag",
+            "recommendation": "Use a specific image version or digest",
+            "file": "examples\\insecure-pod.yaml"
+        }
+    ],
+    "scan_errors": []
+}

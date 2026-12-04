@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-04T23:41:35.828426+00:00",
+    "target": "kubernetes/deployment.yaml",
+    "scanned_files": 1,
+    "scanned_resources": 1,
+    "security_score": 100.0,
+    "total_findings": 0,
+    "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+    },
+    "findings": [],
+    "scan_errors": []
+}

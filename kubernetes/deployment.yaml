@@ -9,9 +9,9 @@ metadata:
     app: kubeshield
 
 spec:
-
   strategy:
     type: RollingUpdate
+
     rollingUpdate:
       maxSurge: 1
       maxUnavailable: 0
@@ -30,10 +30,34 @@ spec:
         component: backend
 
     spec:
+
+      automountServiceAccountToken: false
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+
+        seccompProfile:
+          type: RuntimeDefault
+
       containers:
         - name: api
-          image: kubeshield:v3.1
+
+          image: kubeshield:v4
           imagePullPolicy: Never
+
+          securityContext:
+            privileged: false
+
+            allowPrivilegeEscalation: false
+
+            readOnlyRootFilesystem: true
+
+            capabilities:
+              drop:
+                - ALL
 
           ports:
             - containerPort: 8000
@@ -54,6 +78,10 @@ spec:
             limits:
               cpu: "500m"
               memory: "256Mi"
+
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
 
           livenessProbe:
             httpGet:
@@ -81,3 +109,8 @@ spec:
             periodSeconds: 5
             timeoutSeconds: 2
             failureThreshold: 12
+
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi

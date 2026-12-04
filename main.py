@@ -9,7 +9,7 @@ from database import get_connection
 from incidents import router as incidents_router
 
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 logger = logging.getLogger(__name__)
 

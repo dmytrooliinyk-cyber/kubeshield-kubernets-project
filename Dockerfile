@@ -1,12 +1,24 @@
 FROM python:3.12-slim
 
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
 WORKDIR /app
+
+RUN groupadd --gid 10001 kubeshield && \
+    useradd --uid 10001 \
+    --gid 10001 \
+    --no-create-home \
+    --shell /usr/sbin/nologin \
+    kubeshield
 
 COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY main.py database.py models.py incidents.py ./
+
+USER 10001:10001
 
 EXPOSE 8000
 
