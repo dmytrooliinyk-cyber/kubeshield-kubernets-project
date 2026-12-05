@@ -1,0 +1,75 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: database-permissions
+  namespace: kubeshield
+
+spec:
+  backoffLimit: 2
+
+  template:
+
+    spec:
+
+      serviceAccountName: kubeshield-database-sa
+
+      automountServiceAccountToken: false
+
+      restartPolicy: Never
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+
+        - name: permissions-manager
+
+          image: kubeshield:v5
+          imagePullPolicy: Never
+
+          command:
+            - python
+            - scripts/configure_database_roles.py
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+
+            capabilities:
+              drop:
+                - ALL
+
+          envFrom:
+            - secretRef:
+                name: postgres-secret
+
+          env:
+            - name: DB_HOST
+              value: postgres
+
+            - name: APP_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-app-secret
+                  key: POSTGRES_USER
+
+            - name: APP_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-app-secret
+                  key: POSTGRES_PASSWORD
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+
+            limits:
+              cpu: "250m"
+              memory: "128Mi"

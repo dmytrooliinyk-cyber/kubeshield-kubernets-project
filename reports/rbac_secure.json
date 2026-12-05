@@ -1,0 +1,15 @@
+{
+    "timestamp": "2026-12-05T15:18:28.077530+00:00",
+    "target": "kubernetes/security",
+    "files_scanned": 3,
+    "resources_scanned": 2,
+    "total_findings": 0,
+    "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+    },
+    "findings": [],
+    "scan_errors": []
+}

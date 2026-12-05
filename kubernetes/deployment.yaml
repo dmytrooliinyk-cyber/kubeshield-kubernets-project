@@ -30,6 +30,7 @@ spec:
         component: backend
 
     spec:
+      serviceAccountName: kubeshield-api-sa
 
       automountServiceAccountToken: false
 
@@ -45,7 +46,7 @@ spec:
       containers:
         - name: api
 
-          image: kubeshield:v4
+          image: kubeshield:v5
           imagePullPolicy: Never
 
           securityContext:
@@ -68,7 +69,7 @@ spec:
 
           envFrom:
             - secretRef:
-                name: postgres-secret
+                name: postgres-app-secret
 
           resources:
             requests:

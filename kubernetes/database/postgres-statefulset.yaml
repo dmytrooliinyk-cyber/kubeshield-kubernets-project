@@ -21,6 +21,11 @@ spec:
         component: database
 
     spec:
+      serviceAccountName: kubeshield-database-sa
+
+      automountServiceAccountToken: false
+
+      containers:
       containers:
         - name: postgres
           image: postgres:17-alpine

@@ -18,6 +18,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY main.py database.py models.py incidents.py ./
 
+COPY scripts/configure_database_roles.py ./scripts/
+
 USER 10001:10001
 
 EXPOSE 8000

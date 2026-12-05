@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+
+metadata:
+  name: kubeshield-observer-binding
+  namespace: kubeshield
+
+subjects:
+  - kind: ServiceAccount
+    name: kubeshield-observer-sa
+    namespace: kubeshield
+
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: kubeshield-observer

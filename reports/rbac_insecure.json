@@ -1,0 +1,96 @@
+{
+    "timestamp": "2026-12-05T15:05:33.334657+00:00",
+    "target": "examples/insecure-rbac.yaml",
+    "files_scanned": 1,
+    "resources_scanned": 2,
+    "total_findings": 10,
+    "summary": {
+        "critical": 4,
+        "high": 5,
+        "medium": 1,
+        "low": 0
+    },
+    "findings": [
+        {
+            "rule": "RB001",
+            "severity": "critical",
+            "resource": "ClusterRole/insecure-admin-example",
+            "message": "Rule 1: Wildcard verbs detected",
+            "recommendation": "Specify only required verbs",
+            "file": "examples\\insecure-rbac.yaml"
+        },
+        {
+            "rule": "RB002",
+            "severity": "critical",
+            "resource": "ClusterRole/insecure-admin-example",
+            "message": "Rule 1: Wildcard resources detected",
+            "recommendation": "Specify individual required resources",
+            "file": "examples\\insecure-rbac.yaml"
+        },
+        {
+            "rule": "RB003",
+            "severity": "high",
+            "resource": "ClusterRole/insecure-admin-example",
+            "message": "Rule 1: Wildcard API groups detected",
+            "recommendation": "Restrict API groups",
+            "file": "examples\\insecure-rbac.yaml"
+        },
+        {
+            "rule": "RB004",
+            "severity": "high",
+            "resource": "ClusterRole/insecure-admin-example",
+            "message": "Rule 1: Secret read access detected",
+            "recommendation": "Remove unnecessary access to Secrets",
+            "file": "examples\\insecure-rbac.yaml"
+        },
+        {
+            "rule": "RB005",
+            "severity": "critical",
+            "resource": "ClusterRole/insecure-admin-example",
+            "message": "Rule 1: Sensitive privilege-management verbs",
+            "recommendation": "Restrict bind, escalate and impersonate",
+            "file": "examples\\insecure-rbac.yaml"
+        },
+        {
+            "rule": "RB006",
+            "severity": "high",
+            "resource": "ClusterRole/insecure-admin-example",
+            "message": "Rule 1: Container execution access",
+            "recommendation": "Restrict interactive container access",
+            "file": "examples\\insecure-rbac.yaml"
+        },
+        {
+            "rule": "RB007",
+            "severity": "high",
+            "resource": "ClusterRole/insecure-admin-example",
+            "message": "Rule 1: Workload modification permissions",
+            "recommendation": "Grant workload write access only when needed",
+            "file": "examples\\insecure-rbac.yaml"
+        },
+        {
+            "rule": "RB009",
+            "severity": "critical",
+            "resource": "ClusterRoleBinding/insecure-admin-binding",
+            "message": "Binding references cluster-admin",
+            "recommendation": "Use a dedicated least-privilege role",
+            "file": "examples\\insecure-rbac.yaml"
+        },
+        {
+            "rule": "RB010",
+            "severity": "high",
+            "resource": "ClusterRoleBinding/insecure-admin-binding",
+            "message": "Broad identity group: system:authenticated",
+            "recommendation": "Bind permissions to specific identities",
+            "file": "examples\\insecure-rbac.yaml"
+        },
+        {
+            "rule": "RB012",
+            "severity": "medium",
+            "resource": "ClusterRoleBinding/insecure-admin-binding",
+            "message": "Cluster-wide role binding detected",
+            "recommendation": "Verify that cluster-wide access is required",
+            "file": "examples\\insecure-rbac.yaml"
+        }
+    ],
+    "scan_errors": []
+}
